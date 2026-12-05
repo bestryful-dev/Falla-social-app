@@ -8,6 +8,7 @@ import NotificationPage from "./pages/notification/NotificationPage";
 import BookmarksPage from "./pages/bookmarks/BookmarksPage";
 import ProfilePage from "./pages/profile/ProfilePage";
 import PostDetailPage from "./pages/post/PostDetailPage";
+import MessagesPage from "./pages/messages/MessagesPage";
 
 import Sidebar from "./components/common/Sidebar";
 import RightPanel from "./components/common/RightPanel";
@@ -18,7 +19,7 @@ import Footer from "./components/common/Footer";
 import { Toaster, toast } from "react-hot-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import LoadingSpinner from "./components/common/LoadingSpinner";
-import { Home, Bell, Bookmark, User, LogOut } from "lucide-react";
+import { Home, Bell, Bookmark, User, LogOut, MessageSquare } from "lucide-react";
 import { useLanguage } from "./context/LanguageContext";
 import { useTheme } from "./context/ThemeContext";
 import { useSocket } from "./context/SocketContext"; // 👈 Sockets
@@ -64,7 +65,22 @@ function App() {
 		enabled: !!authUser,
 	});
 
-	// 3. 🔔 Real-time notification socket listener for mobile
+	// 2b. 💬 Fetch unread messages count for mobile view
+	const { data: unreadMessagesCount = 0 } = useQuery({
+		queryKey: ["unreadMessagesCount"],
+		queryFn: async () => {
+			try {
+				const res = await fetch("/api/messages/unread-count");
+				const data = await res.json();
+				return data?.count || 0;
+			} catch {
+				return 0;
+			}
+		},
+		enabled: !!authUser,
+	});
+
+	// 3. 🔔 Real-time notification & message socket listeners for mobile
 	useEffect(() => {
 		if (!socket) return;
 
@@ -73,9 +89,18 @@ function App() {
 			queryClient.invalidateQueries({ queryKey: ["notifications"] });
 		};
 
-		socket.on("newNotification", handleNewNotification);
+		const handleNewMessage = () => {
+			queryClient.invalidateQueries({ queryKey: ["unreadMessagesCount"] });
+			queryClient.invalidateQueries({ queryKey: ["conversations"] });
+		};
 
-		return () => socket.off("newNotification", handleNewNotification);
+		socket.on("newNotification", handleNewNotification);
+		socket.on("newMessage", handleNewMessage);
+
+		return () => {
+			socket.off("newNotification", handleNewNotification);
+			socket.off("newMessage", handleNewMessage);
+		};
 	}, [socket, queryClient]);
 
 	// 4. 🚪 Logout Mutation
@@ -165,6 +190,7 @@ function App() {
 						<Route path='/login' element={!authUser ? <LoginPage /> : <Navigate to='/' />} />
 						<Route path='/signup' element={!authUser ? <SignUpPage /> : <Navigate to='/' />} />
 						<Route path='/notifications' element={authUser ? <NotificationPage /> : <Navigate to='/login' />} />
+						<Route path='/messages' element={authUser ? <MessagesPage /> : <Navigate to='/login' />} />
 						<Route path='/bookmarks' element={authUser ? <BookmarksPage /> : <Navigate to='/login' />} />
 						<Route path='/profile/:username' element={authUser ? <ProfilePage /> : <Navigate to='/login' />} />
 						<Route path='/post/:id' element={authUser ? <PostDetailPage /> : <Navigate to='/login' />} />
@@ -189,6 +215,23 @@ function App() {
 					>
 						<Home className='w-5 h-5' />
 						<span className='text-[10px]'>{t("navFeed")}</span>
+					</Link>
+
+					<Link
+						to='/messages'
+						className={`flex flex-col items-center gap-1 p-1 rounded-xl relative transition ${
+							location.pathname.startsWith("/messages") ? "text-indigo-500 font-bold" : "text-slate-500 dark:text-slate-400"
+						}`}
+					>
+						<div className='relative'>
+							<MessageSquare className='w-5 h-5' />
+							{unreadMessagesCount > 0 && (
+								<span className='absolute -top-1 -right-1 w-3.5 h-3.5 bg-indigo-500 text-white rounded-full text-[9px] font-bold flex items-center justify-center animate-pulse shadow-sm'>
+									{unreadMessagesCount > 9 ? "9+" : unreadMessagesCount}
+								</span>
+							)}
+						</div>
+						<span className='text-[10px]'>{t("navMessages") || "Messages"}</span>
 					</Link>
 
 					<Link

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Bell, Bookmark, User, LogOut } from "lucide-react";
+import { Home, Bell, Bookmark, User, LogOut, MessageSquare } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useEffect } from "react";
@@ -28,7 +28,21 @@ const Sidebar = () => {
     },
   });
 
-  // 2. 🔔 Real-time notification socket listener
+  // 1b. Fetch unread messages count
+  const { data: unreadMessagesCount = 0 } = useQuery({
+    queryKey: ["unreadMessagesCount"],
+    queryFn: async () => {
+      try {
+        const res = await fetch("/api/messages/unread-count");
+        const data = await res.json();
+        return data?.count || 0;
+      } catch {
+        return 0;
+      }
+    },
+  });
+
+  // 2. 🔔 Real-time notification & message socket listeners
   useEffect(() => {
     if (!socket) return;
 
@@ -37,9 +51,18 @@ const Sidebar = () => {
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
     };
 
-    socket.on("newNotification", handleNewNotification);
+    const handleNewMessage = () => {
+      queryClient.invalidateQueries({ queryKey: ["unreadMessagesCount"] });
+      queryClient.invalidateQueries({ queryKey: ["conversations"] });
+    };
 
-    return () => socket.off("newNotification", handleNewNotification);
+    socket.on("newNotification", handleNewNotification);
+    socket.on("newMessage", handleNewMessage);
+
+    return () => {
+      socket.off("newNotification", handleNewNotification);
+      socket.off("newMessage", handleNewMessage);
+    };
   }, [socket, queryClient]);
 
   const { mutate: logout, isPending: isLoggingOut } = useMutation({
@@ -74,6 +97,13 @@ const Sidebar = () => {
       label: t("navFeed"),
       icon: Home,
       active: location.pathname === "/",
+    },
+    {
+      to: "/messages",
+      label: t("navMessages") || "Messages",
+      icon: MessageSquare,
+      active: location.pathname.startsWith("/messages"),
+      isMessages: true,
     },
     {
       to: "/notifications",
@@ -146,6 +176,13 @@ const Sidebar = () => {
                     {item.isNotification && unreadCount > 0 && (
                       <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white rounded-full text-[10px] font-bold flex items-center justify-center animate-pulse shadow-sm">
                         {unreadCount > 9 ? "9+" : unreadCount}
+                      </span>
+                    )}
+
+                    {/* 💬 Unread Messages Badge */}
+                    {item.isMessages && unreadMessagesCount > 0 && (
+                      <span className="absolute -top-1 -right-1 w-4 h-4 bg-indigo-500 text-white rounded-full text-[10px] font-bold flex items-center justify-center animate-pulse shadow-sm">
+                        {unreadMessagesCount > 9 ? "9+" : unreadMessagesCount}
                       </span>
                     )}
                   </div>

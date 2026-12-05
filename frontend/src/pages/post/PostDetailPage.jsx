@@ -542,7 +542,10 @@ const PostDetailPage = () => {
 				{/* Interactive Actions Bar */}
 				<div className='flex items-center justify-around py-2 pt-3 text-slate-500 dark:text-slate-400'>
 					<button
-						onClick={() => commentInputRef.current?.focus()}
+						onClick={() => {
+							commentInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+							commentInputRef.current?.focus();
+						}}
 						className='flex items-center gap-2 p-2 rounded-2xl hover:text-indigo-500 hover:bg-indigo-500/10 transition group text-xs font-semibold'
 					>
 						<MessageCircle className='w-5 h-5 group-hover:scale-110 transition-transform' />
@@ -600,66 +603,6 @@ const PostDetailPage = () => {
 						)}
 					</button>
 				</div>
-			</div>
-
-			{/* Inline Comment Creation Box */}
-			<div className='p-4 border-b border-black/10 dark:border-white/[0.08] bg-base-100/50 dark:bg-surface-200/20'>
-				{/* Reply preview pill if replying */}
-				{replyingTo && (
-					<div className='flex items-center justify-between gap-2 px-3 py-1.5 mb-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-start'>
-						<div className='flex items-center gap-1.5 min-w-0'>
-							<Reply className={`w-3.5 h-3.5 text-indigo-500 shrink-0 ${isRTL ? "rotate-180" : ""}`} />
-							<span className='font-semibold text-indigo-500 shrink-0'>
-								{t("replyingTo") || "Replying to"} @{replyingTo.username}:
-							</span>
-							<span className='text-slate-600 dark:text-slate-300 truncate'>
-								{replyingTo.text}
-							</span>
-						</div>
-						<button
-							type='button'
-							onClick={() => setReplyingTo(null)}
-							title={t("cancelReply") || "Cancel"}
-							className='p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5 transition'
-						>
-							<X className='w-3.5 h-3.5' />
-						</button>
-					</div>
-				)}
-
-				<form onSubmit={handlePostComment} className='flex gap-3 items-start'>
-					<img
-						src={authUser?.profileImg || "/avatar-placeholder.png"}
-						alt={authUser?.username}
-						className='w-10 h-10 rounded-2xl object-cover ring-2 ring-black/10 dark:ring-white/10 shrink-0'
-					/>
-					<div className='flex-1 flex flex-col gap-2'>
-						<textarea
-							ref={commentInputRef}
-							rows={2}
-							className='w-full glass-input rounded-2xl p-3 text-xs focus:ring-1 focus:ring-indigo-500 text-start resize-none'
-							placeholder={t("writeReplyPlaceholder") || "Post your reply..."}
-							value={commentText}
-							onChange={(e) => setCommentText(e.target.value)}
-						/>
-						<div className='flex justify-end'>
-							<button
-								type='submit'
-								disabled={isCommenting || !commentText.trim()}
-								className='gradient-btn px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed'
-							>
-								{isCommenting ? (
-									<LoadingSpinner size='xs' />
-								) : (
-									<>
-										<Send className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`} />
-										<span>{t("replyButton") || "Reply"}</span>
-									</>
-								)}
-							</button>
-						</div>
-					</div>
-				</form>
 			</div>
 
 			{/* Full Scrollable List of Comments */}
@@ -808,6 +751,66 @@ const PostDetailPage = () => {
 					);
 				})}
 				<div ref={commentsEndRef} />
+			</div>
+
+			{/* Inline Comment Creation Box (at the end after comments) */}
+			<div className='p-4 border-t border-black/10 dark:border-white/[0.08] bg-base-100/80 dark:bg-surface-200/40 backdrop-blur-md'>
+				{/* Reply preview pill if replying */}
+				{replyingTo && (
+					<div className='flex items-center justify-between gap-2 px-3 py-1.5 mb-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-start'>
+						<div className='flex items-center gap-1.5 min-w-0'>
+							<Reply className={`w-3.5 h-3.5 text-indigo-500 shrink-0 ${isRTL ? "rotate-180" : ""}`} />
+							<span className='font-semibold text-indigo-500 shrink-0'>
+								{t("replyingTo") || "Replying to"} @{replyingTo.username}:
+							</span>
+							<span className='text-slate-600 dark:text-slate-300 truncate'>
+								{replyingTo.text}
+							</span>
+						</div>
+						<button
+							type='button'
+							onClick={() => setReplyingTo(null)}
+							title={t("cancelReply") || "Cancel"}
+							className='p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5 transition'
+						>
+							<X className='w-3.5 h-3.5' />
+						</button>
+					</div>
+				)}
+
+				<form onSubmit={handlePostComment} className='flex gap-3 items-start'>
+					<img
+						src={authUser?.profileImg || "/avatar-placeholder.png"}
+						alt={authUser?.username}
+						className='w-10 h-10 rounded-2xl object-cover ring-2 ring-black/10 dark:ring-white/10 shrink-0'
+					/>
+					<div className='flex-1 flex flex-col gap-2'>
+						<textarea
+							ref={commentInputRef}
+							rows={2}
+							className='w-full glass-input rounded-2xl p-3 text-xs focus:ring-1 focus:ring-indigo-500 text-start resize-none'
+							placeholder={t("writeReplyPlaceholder") || "Post your reply..."}
+							value={commentText}
+							onChange={(e) => setCommentText(e.target.value)}
+						/>
+						<div className='flex justify-end'>
+							<button
+								type='submit'
+								disabled={isCommenting || !commentText.trim()}
+								className='gradient-btn px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed'
+							>
+								{isCommenting ? (
+									<LoadingSpinner size='xs' />
+								) : (
+									<>
+										<Send className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`} />
+										<span>{t("replyButton") || "Reply"}</span>
+									</>
+								)}
+							</button>
+						</div>
+					</div>
+				</form>
 			</div>
 		</div>
 	);

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Calendar, Link as LinkIcon, Camera, Sparkles, Check, Heart, FileText, Users, X } from "lucide-react";
+import { ArrowLeft, Calendar, Link as LinkIcon, Camera, Sparkles, Check, Heart, FileText, Users, X, MessageSquare } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
 import Posts from "../../components/common/Posts";
 import ProfileHeaderSkeleton from "../../components/skeletons/ProfileHeaderSkeleton";
@@ -11,6 +12,7 @@ import { formatMemberSinceDate } from "../../utils/date";
 import useFollow from "../../hooks/useFollow";
 import useUpdateUserProfile from "../../hooks/useUpdateUserProfile";
 import { useLanguage } from "../../context/LanguageContext";
+import { compressImageToWebP } from "../../utils/compressImage";
 
 const ProfilePage = () => {
 	const [coverImg, setCoverImg] = useState(null);
@@ -54,15 +56,21 @@ const ProfilePage = () => {
 	const memberSinceDate = formatMemberSinceDate(user?.createdAt, language);
 	const amIFollowing = authUser?.following?.includes(user?._id);
 
-	const handleImgChange = (e, state) => {
+	const handleImgChange = async (e, state) => {
 		const file = e.target.files[0];
 		if (file) {
-			const reader = new FileReader();
-			reader.onload = () => {
-				state === "coverImg" && setCoverImg(reader.result);
-				state === "profileImg" && setProfileImg(reader.result);
-			};
-			reader.readAsDataURL(file);
+			try {
+				const maxDim = state === "profileImg" ? 800 : 1600;
+				const compressedWebP = await compressImageToWebP(file, {
+					maxWidth: maxDim,
+					maxHeight: maxDim,
+					quality: 0.82,
+				});
+				if (state === "coverImg") setCoverImg(compressedWebP);
+				if (state === "profileImg") setProfileImg(compressedWebP);
+			} catch {
+				toast.error("Failed to process image");
+			}
 		}
 	};
 
@@ -202,23 +210,32 @@ const ProfilePage = () => {
 						{isMyProfile && <EditProfileModal authUser={authUser} />}
 
 						{!isMyProfile && (
-							<button
-								className={`px-5 py-2 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm active:scale-95 flex items-center gap-1.5 ${
-									amIFollowing
-										? "bg-base-200 border border-black/10 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:border-rose-500/50 hover:text-rose-500 hover:bg-rose-500/10"
-										: "gradient-btn"
-								}`}
-								disabled={isFollowingPending}
-								onClick={() => follow(user?._id)}
-							>
-								{isFollowingPending ? (
-									<LoadingSpinner size='xs' />
-								) : amIFollowing ? (
-									t("following")
-								) : (
-									t("follow")
-								)}
-							</button>
+							<div className='flex items-center gap-2'>
+								<Link
+									to={`/messages?userId=${user?._id}`}
+									className='px-4 py-2 rounded-xl text-xs font-bold bg-base-200 dark:bg-surface-100/80 border border-black/10 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:border-indigo-500/50 hover:text-indigo-500 hover:bg-indigo-500/10 transition-all duration-200 shadow-sm active:scale-95 flex items-center gap-1.5'
+								>
+									<MessageSquare className='w-3.5 h-3.5' />
+									<span>{t("messageButton") || "Message"}</span>
+								</Link>
+								<button
+									className={`px-5 py-2 rounded-xl text-xs font-bold transition-all duration-200 shadow-sm active:scale-95 flex items-center gap-1.5 ${
+										amIFollowing
+											? "bg-base-200 border border-black/10 dark:border-white/15 text-slate-700 dark:text-slate-200 hover:border-rose-500/50 hover:text-rose-500 hover:bg-rose-500/10"
+											: "gradient-btn"
+									}`}
+									disabled={isFollowingPending}
+									onClick={() => follow(user?._id)}
+								>
+									{isFollowingPending ? (
+										<LoadingSpinner size='xs' />
+									) : amIFollowing ? (
+										t("following")
+									) : (
+										t("follow")
+									)}
+								</button>
+							</div>
 						)}
 					</div>
 

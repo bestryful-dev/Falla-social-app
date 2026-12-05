@@ -27,6 +27,20 @@ io.on("connection", (socket) => {
 
 	io.emit("getOnlineUsers", Object.keys(userSocketMap));
 
+	socket.on("typing", ({ receiverId }) => {
+		const receiverSocketId = getReceiverSocketId(receiverId);
+		if (receiverSocketId && userId) {
+			io.to(receiverSocketId).emit("userTyping", { senderId: userId.toString() });
+		}
+	});
+
+	socket.on("stopTyping", ({ receiverId }) => {
+		const receiverSocketId = getReceiverSocketId(receiverId);
+		if (receiverSocketId && userId) {
+			io.to(receiverSocketId).emit("userStopTyping", { senderId: userId.toString() });
+		}
+	});
+
 	socket.on("disconnect", () => {
 		if (userId) {
 			delete userSocketMap[userId.toString()];

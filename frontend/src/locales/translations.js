@@ -178,10 +178,17 @@ export const translations = {
 
 		// Global Footer
 		createdBy: "Created by",
+
+		// PWA Install Popup
+		installAppTitle: "Install Naba App",
+		installAppDesc: "Add Naba to your home screen for a fast, fullscreen experience without browser bars.",
+		installAppButton: "Install App",
+		installLater: "Later",
+		installIosGuide: "Tap the Share icon in Safari, then choose \"Add to Home Screen\".",
 	},
 	ar: {
 		// Brand
-		brandName: "فلة سوشيال",
+		brandName: "نبأ سوشيال",
 		brandTagline: "منصة التواصل للجيل الجديد",
 		heroHeading: "حيث تلتقي الأفكار وتنمو المجتمعات وتزدهر.",
 		heroSubheading: "عِش تجربة تواصل متطورة صُممت خصيصاً للمبدعين والمفكرين والمحادثات الهادفة.",
@@ -237,7 +244,7 @@ export const translations = {
 		emoji: "إيموجي",
 		postButton: "نشر",
 		postingButton: "جاري النشر...",
-		postSuccessToast: "تم نشر المنشور على فلة سوشيال بنجاح!",
+		postSuccessToast: "تم نشر المنشور على نبأ سوشيال بنجاح!",
 		postEmptyToast: "يرجى كتابة نص أو إرفاق صورة",
 		charsCount: "حرف",
 
@@ -277,9 +284,9 @@ export const translations = {
 		noPostsTitle: "لا توجد منشورات هنا حتى الآن",
 		noPostsFollowingDesc: "تابع صانعي المحتوى لمشاهدة أحدث منشوراتهم في جدولك الزمني.",
 		noPostsLikesDesc: "لم تقم بالإعجاب بأي منشورات بعد. اضغط على رمز القلب للمنشورات المميزة!",
-		noPostsDiscoverDesc: "كن أول من يشارك تحديثاً ملهماً في مجتمع فلة سوشيال!",
+		noPostsDiscoverDesc: "كن أول من يشارك تحديثاً ملهماً في مجتمع نبأ سوشيال!",
 		userNotFoundTitle: "المستخدم غير موجود",
-		userNotFoundDesc: "جرّب البحث عن عضو آخر على فلة سوشيال.",
+		userNotFoundDesc: "جرّب البحث عن عضو آخر على نبأ سوشيال.",
 		backToFeed: "العودة للرئيسية",
 
 		// Right Panel / Suggested Users
@@ -341,22 +348,29 @@ export const translations = {
 
 		// Auth: Login & Signup
 		welcomeBack: "مرحباً بعودتك",
-		loginSubtitle: "أدخل بياناتك للمتابعة إلى حسابك في فلة",
+		loginSubtitle: "أدخل بياناتك للمتابعة إلى حسابك في نبأ",
 		enterFallaSocial: "دخول نبأ سوشيال",
 		signingIn: "جاري تسجيل الدخول...",
 		newToFalla: "جديد في نبأ سوشيال؟",
 		createAccountLink: "إنشاء حساب جديد",
 		createAccountTitle: "إنشاء حساب",
-		signupSubtitle: "انضم إلى مجتمع فلة سوشيال الآن",
+		signupSubtitle: "انضم إلى مجتمع نبا سوشيال الآن",
 		createAccountButton: "إنشاء الحساب",
 		creatingAccountButton: "جاري إنشاء الحساب...",
 		alreadyHaveAccount: "لديك حساب بالفعل؟",
 		signInLink: "تسجيل الدخول",
-		accountCreatedToast: "أهلاً بك في فلة سوشيال!",
+		accountCreatedToast: "أهلاً بك في نبا سوشيال!",
 		logoutSuccessToast: "تم تسجيل الخروج بنجاح",
 		logoutFailedToast: "فشل تسجيل الخروج",
 
 		// Global Footer
 		createdBy: "تم التطوير بواسطة",
+
+		// PWA Install Popup
+		installAppTitle: "تثبيت تطبيق نبأ",
+		installAppDesc: "أضف نبأ إلى شاشتك الرئيسية لتجربة سريعة وملء الشاشة بدون أشرطة المتصفح.",
+		installAppButton: "تثبيت التطبيق",
+		installLater: "لاحقاً",
+		installIosGuide: "اضغط على أيقونة المشاركة في سفاري، ثم اختر \"إضافة إلى الصفحة الرئيسية\".",
 	},
 };

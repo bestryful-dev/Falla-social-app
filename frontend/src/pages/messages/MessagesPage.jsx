@@ -256,10 +256,10 @@ const MessagesPage = () => {
 	const isOtherOnline = selectedUserId && onlineUsers.includes(selectedUserId.toString());
 
 	return (
-		<div className='flex-1 ltr:border-r rtl:border-l border-black/10 dark:border-white/[0.08] h-[calc(100vh-3.5rem)] lg:h-screen max-w-4xl w-full flex overflow-hidden transition-colors duration-200'>
+		<div className='flex-1 ltr:border-r rtl:border-l border-black/10 dark:border-white/[0.08] h-full max-w-4xl w-full flex overflow-hidden transition-colors duration-200'>
 			{/* Left / Conversations Pane */}
 			<div
-				className={`w-full md:w-80 lg:w-[340px] shrink-0 ltr:border-r rtl:border-l border-black/10 dark:border-white/[0.08] flex flex-col bg-base-100/80 dark:bg-[#0d111a]/60 ${
+				className={`w-full md:w-80 lg:w-[340px] shrink-0 min-h-0 ltr:border-r rtl:border-l border-black/10 dark:border-white/[0.08] flex flex-col bg-base-100/80 dark:bg-[#0d111a]/60 ${
 					selectedUserId ? "hidden md:flex" : "flex"
 				}`}
 			>
@@ -428,7 +428,7 @@ const MessagesPage = () => {
 			</div>
 
 			{/* Right / Active Chat Pane */}
-			<div className={`flex-1 flex flex-col bg-base-100/40 dark:bg-[#0b0f19]/40 ${!selectedUserId ? "hidden md:flex" : "flex"}`}>
+			<div className={`flex-1 flex flex-col min-h-0 min-w-0 bg-base-100/40 dark:bg-[#0b0f19]/40 ${!selectedUserId ? "hidden md:flex" : "flex"}`}>
 				{!selectedUserId ? (
 					<div className='flex-1 flex flex-col items-center justify-center p-10 text-center'>
 						<div className='w-16 h-16 rounded-3xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 mb-4'>
@@ -461,7 +461,7 @@ const MessagesPage = () => {
 				) : (
 					<>
 						{/* Chat Header */}
-						<div className='px-4 py-3 border-b border-black/10 dark:border-white/[0.08] bg-base-100/90 dark:bg-[#0d111a]/85 backdrop-blur-xl flex items-center gap-3'>
+						<div className='shrink-0 px-4 py-3 border-b border-black/10 dark:border-white/[0.08] bg-base-100/90 dark:bg-[#0d111a]/85 backdrop-blur-xl flex items-center gap-3'>
 							<button
 								type='button'
 								onClick={handleBackToList}
@@ -501,7 +501,7 @@ const MessagesPage = () => {
 						</div>
 
 						{/* Messages Thread */}
-						<div className='flex-1 overflow-y-auto p-4 flex flex-col gap-2.5'>
+						<div className='flex-1 min-h-0 overflow-y-auto p-4 flex flex-col gap-2.5'>
 							{messages.length === 0 && (
 								<div className='flex-1 flex flex-col items-center justify-center text-slate-400 text-xs py-12'>
 									<Sparkles className='w-6 h-6 mb-2 text-indigo-400' />
@@ -555,7 +555,7 @@ const MessagesPage = () => {
 						</div>
 
 						{/* Message Input Area */}
-						<div className='p-3 border-t border-black/10 dark:border-white/[0.08] bg-base-100/90 dark:bg-[#0d111a]/85 backdrop-blur-xl'>
+						<div className='shrink-0 p-3 border-t border-black/10 dark:border-white/[0.08] bg-base-100/90 dark:bg-[#0d111a]/85 backdrop-blur-xl'>
 							{imgPreview && (
 								<div className='relative inline-block mb-2'>
 									<img

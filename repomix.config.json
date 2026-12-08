@@ -1,0 +1,21 @@
+﻿{
+  "output": {
+    "style": "xml",
+    "copyToClipboard": true,
+    "compress": true
+  },
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "**/package-lock.json",
+      "**/dist/**",
+      "**/node_modules/**",
+      "**/public/**",
+      "**/svgs/**",
+      "**/*.svg",
+      "**/*.png",
+      "**/*.jpg"
+    ]
+  }
+}

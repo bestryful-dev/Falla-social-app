@@ -15,6 +15,7 @@ import RightPanel from "./components/common/RightPanel";
 import FallaLogo from "./components/common/FallaLogo";
 import ThemeLanguageControls from "./components/common/ThemeLanguageControls";
 import Footer from "./components/common/Footer";
+import InstallPWAPopup from "./components/common/InstallPWAPopup";
 
 import { Toaster, toast } from "react-hot-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -30,6 +31,13 @@ function App() {
 	const { t, isRTL } = useLanguage();
 	const { isDark } = useTheme();
 	const { socket } = useSocket();
+
+	useEffect(() => {
+		const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+		if (metaThemeColor) {
+			metaThemeColor.setAttribute("content", isDark ? "#0b0f19" : "#ffffff");
+		}
+	}, [isDark]);
 
 	// 1. Fetch current logged-in user
 	const { data: authUser, isLoading } = useQuery({
@@ -137,11 +145,11 @@ function App() {
 	}
 
 	return (
-		<div className='min-h-screen bg-base-100 dark:bg-[#0b0f19] text-base-content flex flex-col justify-between transition-colors duration-200'>
+		<div className={`${location.pathname.startsWith("/messages") ? "h-[100dvh] overflow-hidden" : "min-h-screen justify-between"} bg-base-100 dark:bg-[#0b0f19] text-base-content flex flex-col transition-colors duration-200`}>
 			
 			{/* 📱 Mobile Top Header */}
 			{authUser && (
-				<header className='lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-2.5 bg-base-100/90 dark:bg-[#0d111a]/90 backdrop-blur-xl border-b border-black/10 dark:border-white/[0.08] transition-colors duration-200'>
+				<header className='lg:hidden shrink-0 sticky top-0 z-30 flex items-center justify-between px-4 py-2.5 bg-base-100/90 dark:bg-[#0d111a]/90 backdrop-blur-xl border-b border-black/10 dark:border-white/[0.08] transition-colors duration-200'>
 					<Link to='/' className='flex items-center gap-2'>
 						<FallaLogo className='w-8 h-8' showText={true} textClassName='text-lg' />
 					</Link>
@@ -174,7 +182,7 @@ function App() {
 			)}
 
 			{/* Main Layout Container */}
-			<div className='flex justify-center max-w-7xl mx-auto w-full flex-1'>
+			<div className={`flex justify-center max-w-7xl mx-auto w-full flex-1 ${location.pathname.startsWith("/messages") ? "min-h-0" : ""}`}>
 				
 				{/* 🖥️ Desktop Sidebar (Hidden on mobile/tablet) */}
 				{authUser && (
@@ -184,7 +192,7 @@ function App() {
 				)}
 
 				{/* Main Content Area */}
-				<main className='flex-1 flex justify-center pb-20 lg:pb-0 min-w-0 max-w-4xl'>
+				<main className={`flex-1 flex justify-center min-w-0 max-w-4xl ${location.pathname.startsWith("/messages") ? "pb-16 lg:pb-0 min-h-0" : "pb-20 lg:pb-0"}`}>
 					<Routes>
 						<Route path='/' element={authUser ? <HomePage /> : <Navigate to='/login' />} />
 						<Route path='/login' element={!authUser ? <LoginPage /> : <Navigate to='/' />} />
@@ -202,11 +210,11 @@ function App() {
 			</div>
 
 			{/* Global Footer */}
-			<Footer />
+			{!location.pathname.startsWith("/messages") && <Footer />}
 
 			{/* 📱 Mobile Lower Bar Navigation */}
 			{authUser && (
-				<nav className='lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-base-100/95 dark:bg-[#0d111a]/95 backdrop-blur-xl border-t border-black/10 dark:border-white/[0.08] flex items-center justify-around py-2 px-3 transition-colors duration-200 shadow-lg'>
+				<nav className='lg:hidden fixed bottom-0 left-0 right-0 z-30 h-16 bg-base-100/95 dark:bg-[#0d111a]/95 backdrop-blur-xl border-t border-black/10 dark:border-white/[0.08] flex items-center justify-around px-3 transition-colors duration-200 shadow-lg'>
 					<Link
 						to='/'
 						className={`flex flex-col items-center gap-1 p-1 rounded-xl transition ${
@@ -274,6 +282,9 @@ function App() {
 					</Link>
 				</nav>
 			)}
+
+			{/* 📲 PWA Install Popup */}
+			<InstallPWAPopup />
 
 			{/* Toast Notifications */}
 			<Toaster

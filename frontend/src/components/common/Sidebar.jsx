@@ -127,8 +127,8 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="w-16 md:w-60 lg:w-64 shrink-0">
-      <div className="sticky top-0 h-screen flex flex-col justify-between p-2 sm:p-3 md:p-4 ltr:border-r rtl:border-l border-black/10 dark:border-white/[0.08] bg-base-100/90 dark:bg-[#0d111a]/80 backdrop-blur-xl transition-colors duration-200">
+    <aside className="w-16 md:w-60 lg:w-64 shrink-0 sticky top-0 h-[100dvh]">
+      <div className="h-full overflow-y-auto flex flex-col justify-between p-2 sm:p-3 md:p-4 ltr:border-r rtl:border-l border-black/10 dark:border-white/[0.08] bg-base-100/90 dark:bg-[#0d111a]/80 backdrop-blur-xl transition-colors duration-200">
         {/* Top section: Logo & Nav */}
         <div className="flex flex-col gap-6">
           {/* Brand Logo Header */}

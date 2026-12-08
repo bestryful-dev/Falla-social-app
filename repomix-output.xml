@@ -1,0 +1,1566 @@
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
+The content has been processed where content has been compressed (code blocks are separated by ⋮---- delimiter).
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching these patterns are excluded: **/package-lock.json, **/dist/**, **/node_modules/**, **/public/**, **/svgs/**, **/*.svg, **/*.png, **/*.jpg
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Content has been compressed - code blocks are separated by ⋮---- delimiter
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+backend/
+  controllers/
+    auth.controller.js
+    message.controller.js
+    notification.controller.js
+    post.controller.js
+    user.controller.js
+  db/
+    connectMongoDB.js
+  lib/
+    utils/
+      generateTokens.js
+      uploadthing.js
+  middleware/
+    protectRoute.js
+  models/
+    conversation.model.js
+    message.model.js
+    notification.model.js
+    post.model.js
+    user.model.js
+  routes/
+    auth.route.js
+    message.route.js
+    notification.route.js
+    post.route.js
+    user.route.js
+  socket/
+    socket.js
+  server.js
+frontend/
+  src/
+    components/
+      common/
+        FallaLogo.jsx
+        Footer.jsx
+        LoadingSpinner.jsx
+        Post.jsx
+        Posts.jsx
+        RightPanel.jsx
+        Sidebar.jsx
+        ThemeLanguageControls.jsx
+      skeletons/
+        PostSkeleton.jsx
+        ProfileHeaderSkeleton.jsx
+        RightPanelSkeleton.jsx
+    context/
+      LanguageContext.jsx
+      SocketContext.jsx
+      ThemeContext.jsx
+    hooks/
+      useFollow.jsx
+      useUpdateUserProfile.jsx
+    locales/
+      translations.js
+    pages/
+      auth/
+        login/
+          LoginPage.jsx
+        signup/
+          SignUpPage.jsx
+      bookmarks/
+        BookmarksPage.jsx
+      home/
+        CreatePost.jsx
+        HomePage.jsx
+      messages/
+        MessagesPage.jsx
+      notification/
+        NotificationPage.jsx
+      post/
+        PostDetailPage.jsx
+      profile/
+        EditProfileModal.jsx
+        ProfilePage.jsx
+    utils/
+      date/
+        index.js
+      db/
+        dummy.js
+      compressImage.js
+    App.jsx
+    index.css
+    main.jsx
+  .eslintrc.cjs
+  index.html
+  package.json
+  postcss.config.js
+  README.md
+  tailwind.config.js
+  vite.config.js
+.antigravityignore
+.gitignore
+package.json
+repomix.config.json
+verceln.jsonn
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="repomix.config.json">
+{
+  "output": {
+    "style": "xml",
+    "copyToClipboard": true,
+    "compress": true
+  },
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "**/package-lock.json",
+      "**/dist/**",
+      "**/node_modules/**",
+      "**/public/**",
+      "**/svgs/**",
+      "**/*.svg",
+      "**/*.png",
+      "**/*.jpg"
+    ]
+  }
+}
+</file>
+
+<file path="backend/controllers/message.controller.js">
+export const getConversations = async (req, res) =>
+⋮----
+// Attach unread count per conversation & filter out current user from participants for convenience
+⋮----
+export const getMessages = async (req, res) =>
+⋮----
+// Mark unread messages from this user as read
+⋮----
+export const sendMessage = async (req, res) =>
+⋮----
+// Real-time Socket.io delivery
+⋮----
+export const getUnreadMessagesCount = async (req, res) =>
+⋮----
+export const searchUsersForChat = async (req, res) =>
+</file>
+
+<file path="backend/db/connectMongoDB.js">
+const connectMongoDB = async () =>
+</file>
+
+<file path="backend/lib/utils/generateTokens.js">
+export const generateTokenAndSetCookie = (userId, res) =>
+⋮----
+// 1. Generate the secure encrypted pass token (signs the user's distinct ID code)
+⋮----
+expiresIn: "30d", // Token remains valid inside the system for 30 full days
+⋮----
+// 2. Drop the pass token into the browser's storage cookie vault
+⋮----
+// 30 days * 24 hours * 60 minutes * 60 seconds * 1000 milliseconds
+⋮----
+httpOnly: true, // Security layer blocking browser scripts from reading the token
+sameSite: "strict", // Standard defense layout protecting against CSRF exploits
+secure: process.env.NODE_ENV !== "development", // Encrypts path transit if deployed live
+</file>
+
+<file path="backend/models/conversation.model.js">
+
+</file>
+
+<file path="backend/models/message.model.js">
+
+</file>
+
+<file path="backend/routes/message.route.js">
+
+</file>
+
+<file path="backend/routes/user.route.js">
+
+</file>
+
+<file path="frontend/src/components/common/Footer.jsx">
+const Footer = () =>
+</file>
+
+<file path="frontend/src/components/common/LoadingSpinner.jsx">
+const LoadingSpinner = ({ size = "md", className = "" }) =>
+</file>
+
+<file path="frontend/src/components/common/Posts.jsx">
+const Posts = ({ feedType, username, userId }) =>
+⋮----
+const getPostEndpoint = () =>
+⋮----
+queryFn: async () =>
+</file>
+
+<file path="frontend/src/components/common/ThemeLanguageControls.jsx">
+const ThemeLanguageControls = ({ compact = false, showLabels = false, className = "" }) =>
+⋮----
+{/* Theme Toggle Button */}
+⋮----
+{/* Language Switcher Button */}
+</file>
+
+<file path="frontend/src/components/skeletons/PostSkeleton.jsx">
+const PostSkeleton = () =>
+⋮----
+{/* Avatar skeleton */}
+⋮----
+{/* Header skeleton */}
+⋮----
+{/* Content lines */}
+⋮----
+{/* Image banner placeholder */}
+⋮----
+{/* Actions bar */}
+</file>
+
+<file path="frontend/src/components/skeletons/ProfileHeaderSkeleton.jsx">
+const ProfileHeaderSkeleton = () =>
+⋮----
+{/* Top nav skeleton */}
+⋮----
+{/* Cover banner skeleton */}
+⋮----
+{/* Avatar skeleton */}
+⋮----
+{/* Action button skeleton */}
+⋮----
+{/* Info section skeleton */}
+⋮----
+{/* Tabs skeleton */}
+</file>
+
+<file path="frontend/src/components/skeletons/RightPanelSkeleton.jsx">
+const RightPanelSkeleton = () =>
+</file>
+
+<file path="frontend/src/context/LanguageContext.jsx">
+export const LanguageProvider = ({ children }) =>
+⋮----
+const setLanguage = (lang) =>
+⋮----
+const toggleLanguage = () =>
+⋮----
+const t = (key) =>
+⋮----
+export const useLanguage = () =>
+</file>
+
+<file path="frontend/src/context/SocketContext.jsx">
+/* eslint-disable react-refresh/only-export-components */
+⋮----
+export const useSocket = () =>
+⋮----
+export const SocketContextProvider = ({ children }) =>
+</file>
+
+<file path="frontend/src/context/ThemeContext.jsx">
+export const ThemeProvider = ({ children }) =>
+⋮----
+const setTheme = (newTheme) =>
+⋮----
+const toggleTheme = () =>
+⋮----
+export const useTheme = () =>
+</file>
+
+<file path="frontend/src/hooks/useUpdateUserProfile.jsx">
+const useUpdateUserProfile = () =>
+⋮----
+mutationFn: async (formData) =>
+onSuccess: () =>
+onError: (error) =>
+</file>
+
+<file path="frontend/src/pages/bookmarks/BookmarksPage.jsx">
+const BookmarksPage = () =>
+⋮----
+queryFn: async () =>
+⋮----
+{/* Sticky Header */}
+⋮----
+{/* Loading State */}
+⋮----
+{/* Empty State */}
+⋮----
+{/* Bookmarked Posts Feed */}
+</file>
+
+<file path="frontend/src/pages/home/HomePage.jsx">
+const HomePage = () =>
+⋮----
+{/* Sticky Feed Header */}
+⋮----
+{/* Create Post Input */}
+⋮----
+{/* Feed Stream */}
+</file>
+
+<file path="frontend/src/pages/messages/MessagesPage.jsx">
+const MessagesPage = () =>
+⋮----
+// Sync URL query param if navigated from a profile
+⋮----
+// 1. Fetch conversations
+⋮----
+queryFn: async () =>
+⋮----
+// 2. Search users when searchQuery is non-empty
+⋮----
+// 3. Fetch messages for selectedUserId
+⋮----
+// Refresh unread counts after marking read
+⋮----
+// 4. Real-time Socket.io listeners for chat
+⋮----
+const handleNewMessage = (newMessage) =>
+⋮----
+// If we are currently viewing the chat with this sender, append & mark read
+⋮----
+// Trigger refetch so server marks it read immediately
+⋮----
+const handleMessagesRead = ({ byUserId }) =>
+⋮----
+const handleUserTyping = ({ senderId }) =>
+⋮----
+const handleUserStopTyping = ({ senderId }) =>
+⋮----
+// Reset typing indicator when switching chats
+⋮----
+// Scroll to bottom when messages change
+⋮----
+// 5. Send message mutation
+⋮----
+mutationFn: async ({ text, img }) =>
+onSuccess: (newMsg) =>
+onError: (err) =>
+⋮----
+const handleSelectChat = (userId) =>
+⋮----
+const handleBackToList = () =>
+⋮----
+const handleImgChange = async (e) =>
+⋮----
+const handleTypingChange = (e) =>
+⋮----
+const handleSend = (e) =>
+⋮----
+{/* Left / Conversations Pane */}
+⋮----
+{/* Header */}
+⋮----
+{/* Search Bar */}
+⋮----
+{/* List: Search Results OR Conversations */}
+⋮----
+{/* Right / Active Chat Pane */}
+⋮----
+{/* Chat Header */}
+⋮----
+{/* Messages Thread */}
+⋮----
+// Inverted language-aware alignment consistent with comments:
+// In LTR (English): My messages on RIGHT, others on LEFT
+// In RTL (Arabic): My messages on LEFT, others on RIGHT
+⋮----
+{/* Message Input Area */}
+</file>
+
+<file path="frontend/src/pages/profile/EditProfileModal.jsx">
+const EditProfileModal = ({ authUser }) =>
+⋮----
+const handleInputChange = (e) =>
+⋮----
+const handleSubmit = async (e) =>
+⋮----
+{/* Modal Header */}
+⋮----
+{/* Form */}
+⋮----
+{/* Basic Info */}
+⋮----
+{/* Security */}
+⋮----
+{/* Action Buttons */}
+</file>
+
+<file path="frontend/src/utils/date/index.js">
+export const formatPostDate = (createdAt, language = "en") =>
+⋮----
+export const formatMemberSinceDate = (createdAt, language = "en") =>
+</file>
+
+<file path="frontend/src/utils/db/dummy.js">
+
+</file>
+
+<file path="frontend/src/utils/compressImage.js">
+/**
+ * Compresses an image File to a WebP base64 Data URL using the browser Canvas API.
+ * Reduces file size significantly before uploading.
+ *
+ * @param {File} file - The image file selected by the user
+ * @param {Object} options
+ * @param {number} options.maxWidth - Maximum width in pixels (default 1600)
+ * @param {number} options.maxHeight - Maximum height in pixels (default 1600)
+ * @param {number} options.quality - WebP quality from 0 to 1 (default 0.82)
+ * @returns {Promise<string>} Base64 Data URL in WebP format (or original Data URL on fallback)
+ */
+export const compressImageToWebP = (file, { maxWidth = 1600, maxHeight = 1600, quality = 0.82 } = {}) =>
+⋮----
+// Preserve animated GIFs without flattening frames
+⋮----
+reader.onload = () =>
+reader.onerror = (err) =>
+⋮----
+reader.onload = (event) =>
+⋮----
+img.onerror = () =>
+⋮----
+// Fallback to original data URL if image decoding fails
+⋮----
+img.onload = () =>
+⋮----
+// Verify browser actually produced webp
+</file>
+
+<file path="frontend/.eslintrc.cjs">
+
+</file>
+
+<file path="frontend/postcss.config.js">
+
+</file>
+
+<file path="frontend/tailwind.config.js">
+/** @type {import('tailwindcss').Config} */
+</file>
+
+<file path=".antigravityignore">
+node_modules/, dist/, build/, .git/ ,backend/node_modules/ ,frontend/node_modules/
+</file>
+
+<file path="verceln.jsonn">
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://falla-social-app.onrender.com/api/$1"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+</file>
+
+<file path="backend/lib/utils/uploadthing.js">
+/**
+ * Converts a base64 Data URL string to a UTFile object and uploads it to UploadThing
+ */
+export const uploadBase64Image = async (base64String) =>
+⋮----
+// Extract MIME type and raw base64 data
+⋮----
+// Use UTFile for Node.js Buffer compatibility
+⋮----
+/**
+ * Deletes a file from UploadThing by its URL or key
+ */
+export const deleteUploadThingFile = async (fileUrl) =>
+</file>
+
+<file path="backend/middleware/protectRoute.js">
+export const protectRoute = async (req, res, next) =>
+</file>
+
+<file path="backend/routes/notification.route.js">
+getUnreadNotificationCount, // 👈 Added
+⋮----
+router.get("/unread-count", protectRoute, getUnreadNotificationCount); // 👈 Added
+</file>
+
+<file path="backend/socket/socket.js">
+const userSocketMap = {}; // { userId: socketId }
+⋮----
+export const getReceiverSocketId = (receiverId) =>
+</file>
+
+<file path="frontend/src/components/common/RightPanel.jsx">
+const RightPanel = () =>
+⋮----
+queryFn: async () =>
+⋮----
+{/* Suggested Creators Card */}
+⋮----
+{/* Falla Info & Branding Footer Card */}
+</file>
+
+<file path="frontend/src/hooks/useFollow.jsx">
+const useFollow = () =>
+⋮----
+mutationFn: async (userId) =>
+onSuccess: () =>
+onError: (error) =>
+</file>
+
+<file path="frontend/src/pages/home/CreatePost.jsx">
+const CreatePost = () =>
+⋮----
+mutationFn: async ({ text, img }) =>
+⋮----
+onSuccess: () =>
+⋮----
+const handleSubmit = (e) =>
+⋮----
+const handleImgChange = async (e) =>
+⋮----
+const handleAddEmoji = (emoji) =>
+⋮----
+{/* User Avatar */}
+⋮----
+{/* Post Form */}
+⋮----
+{/* Image Preview if selected */}
+⋮----
+{/* Emoji row if opened */}
+⋮----
+{/* Action Buttons Toolbar */}
+</file>
+
+<file path="frontend/README.md">
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+</file>
+
+<file path="frontend/vite.config.js">
+// https://vitejs.dev/config/
+</file>
+
+<file path=".gitignore">
+# Dependencies
+node_modules/
+package-lock.json.log
+
+# Build & Output
+dist/
+dist-ssr/
+build/
+*.local
+
+# Environment & Secrets (Never commit credentials)
+.env
+.env.*
+!.env-sample
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor & IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.eslintcache
+
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+</file>
+
+<file path="backend/controllers/notification.controller.js">
+// 🔔 Get unread notification count
+export const getUnreadNotificationCount = async (req, res) =>
+⋮----
+export const getNotifications = async (req, res) =>
+⋮----
+// Mark all unread notifications as read when opening notification page
+⋮----
+export const deleteNotifications = async (req, res) =>
+</file>
+
+<file path="backend/models/post.model.js">
+// Shared / Repost reference: if set, this post represents a share of original post
+⋮----
+// List of user IDs who shared/reposted this post
+</file>
+
+<file path="backend/models/user.model.js">
+// ==========================================
+// USER MODEL DEFINITION (MERN STACK BACKEND)
+// ==========================================
+⋮----
+// 1. IMPORT MONGOOSE
+// Mongoose is the data-modeling library that allows Node.js to communicate with MongoDB Atlas.
+⋮----
+// 2. DEFINE THE USER SCHEMA
+// A Schema acts as a structural blueprint or validation rulebook.
+// It dictates exactly what properties a user document MUST have before it is allowed to save in the cloud.
+⋮----
+// Unique string used to mention and identify the user on the app (e.g., @bestryfuldev)
+⋮----
+type: String, // Must be characters/text
+required: true, // Cannot be empty or blank during signup
+unique: true, // No two accounts on the platform can share the same username
+⋮----
+// The user's real or display name shown prominently on their profile page
+⋮----
+required: true, // Every profile must have a readable name
+⋮----
+// The encrypted/hashed passphrase used for secure logins
+⋮----
+minLength: 6, // Security check: Express will block any password shorter than 6 characters
+⋮----
+// The primary contact address for account recovery, notifications, and verification
+⋮----
+unique: true, // One email address per single account rule
+⋮----
+// FOLLOWER RELATIONSHIPS (Self-Referencing List)
+// This array tracks who is following this specific user.
+⋮----
+// Storing a simple string name here would break if a user changes their name.
+// Instead, we store MongoDB's internal, unique 24-character hex ID identifier code.
+⋮----
+// This build an invisible data bridge to the "User" collection.
+// It tells Mongoose: "This ID points to another account inside this exact same table."
+⋮----
+// Initializes a brand new account with 0 followers
+⋮----
+// FOLLOWING RELATIONSHIPS (Self-Referencing List)
+// This array tracks the accounts this user has decided to follow.
+⋮----
+type: mongoose.Schema.Types.ObjectId, // Holds the distinct ID of the target accounts
+ref: "User", // Points directly back to the User model
+default: [], // Initializes a brand new account following 0 people
+⋮----
+// AVATAR / PROFILE PIC URL
+// Instead of saving heavy image file blobs in MongoDB, we upload images to Cloudinary.
+// Cloudinary gives us back a web link URL string (e.g., "https://cloudinary.com..."). We store that string here.
+⋮----
+default: "", // Blank by default until the user uploads a custom picture
+⋮----
+// BANNER / BACKGROUND COVER IMAGE URL
+⋮----
+default: "", // Blank text layout by default
+⋮----
+// PERSONAL BIO / SLOGAN
+⋮----
+default: "", // Empty string by default until edited on the profile settings page
+⋮----
+// EXTERNAL WEBSITE LINK / PORTFOLIO
+⋮----
+default: "", // Allows users to share their website/social links
+⋮----
+// CONTENT INTERACTION TRACKING (Cross-Model Reference List)
+// Keeps a record of every social feed post this user has hit the "Heart/Like" button on.
+⋮----
+type: mongoose.Schema.Types.ObjectId, // Stores the 24-character ID of the post
+ref: "Post", // Points to a different database table ("Post" collection)
+default: [], // Starts fresh with an empty history array list
+⋮----
+// BOOKMARKED POSTS TRACKING
+// Stores references to posts saved to the user's personal bookmarks collection
+⋮----
+// 3. AUTOMATED METADATA CONFIGURATION
+// This option tells Mongoose to automatically inject two fields into every single record:
+// - createdAt: Records the precise date and millisecond when the user account was first created.
+// - updatedAt: Automatically logs the date and time whenever any schema property changes.
+⋮----
+// 4. GENERATE THE MODEL DATABASE COLLECTION INTERFACE
+// This line takes our schema rules and uses them to construct an active data operations model.
+// Mongoose automatically looks at the word "User", lowercases it, and pluralizes it to create
+// the actual storage bucket collection collection named "users" inside your MongoDB Atlas cloud.
+⋮----
+// 5. EXPORT THE BLUEPRINT OBJECT
+// Allows us to import this model into our authentication controllers to create, find, or update accounts easily.
+</file>
+
+<file path="backend/routes/auth.route.js">
+
+</file>
+
+<file path="frontend/src/components/common/FallaLogo.jsx">
+const FallaLogo = ({ className = "w-10 h-10", showText = true, textClassName = "text-xl" }) =>
+⋮----
+{/* 🦅 Logo image container with deeper zoom to crop out outer borders */}
+⋮----
+className='w-full h-full object-cover scale-[1.38]' // 👈 Changed from 1.04 to 1.38
+</file>
+
+<file path="frontend/src/pages/profile/ProfilePage.jsx">
+const ProfilePage = () =>
+⋮----
+const [followModalType, setFollowModalType] = useState(null); // 'followers' | 'following' | null
+⋮----
+queryFn: async () =>
+⋮----
+const handleImgChange = async (e, state) =>
+⋮----
+{/* Top bar with back button */}
+⋮----
+{/* Loading Skeleton */}
+⋮----
+{/* User Not Found */}
+⋮----
+{/* Profile Content */}
+⋮----
+{/* Cover Banner */}
+⋮----
+{/* Cover Edit Trigger */}
+⋮----
+{/* Profile Avatar */}
+⋮----
+{/* Action Buttons Row */}
+⋮----
+{/* Unsaved Changes Banner */}
+⋮----
+{/* User Profile Details */}
+⋮----
+{/* Metadata badges */}
+⋮----
+{/* Follow stats counter cards */}
+⋮----
+{/* Profile Tabs */}
+⋮----
+{/* Posts feed list */}
+⋮----
+{/* Followers / Following DaisyUI Modal */}
+⋮----
+{/* Users List Container */}
+</file>
+
+<file path="frontend/src/index.css">
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+⋮----
+@layer base {
+⋮----
+:root {
+⋮----
+.dark {
+⋮----
+* {
+⋮----
+html[dir="rtl"] {
+⋮----
+html[dir="ltr"] {
+⋮----
+body {
+⋮----
+/* Custom scrollbars with warm desert amber hover */
+::-webkit-scrollbar {
+::-webkit-scrollbar-track {
+::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb:hover {
+⋮----
+background: rgba(234, 88, 12, 0.6); /* Warm orange hover */
+⋮----
+@layer utilities {
+⋮----
+.glass-panel {
+⋮----
+.dark .glass-panel {
+⋮----
+.glass-card {
+⋮----
+.dark .glass-card {
+⋮----
+/* Glass Card Desert Glow Hovers */
+.glass-card:hover {
+⋮----
+.dark .glass-card:hover {
+⋮----
+/* Glass Input with Amber Focus Ring */
+.glass-input {
+⋮----
+.dark .glass-input {
+⋮----
+.glass-input:focus {
+⋮----
+border-color: #f59e0b; /* Amber-500 */
+⋮----
+/* 🏜️ Desert Sunset Gradient Text */
+.gradient-text {
+⋮----
+/* 🌅 Warm Sunset Orange Primary Button */
+.gradient-btn {
+⋮----
+.gradient-btn:hover {
+⋮----
+.gradient-btn:active {
+⋮----
+/* Warm Desert Glow utility */
+.shadow-glow {
+</file>
+
+<file path="frontend/package.json">
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.29.2",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.49.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "react-icons": "^5.1.0",
+    "react-router-dom": "^6.22.3",
+    "socket.io-client": "^4.8.4",
+    "tailwind-merge": "^3.7.0",
+    "twitter-clone": "file:.."
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "daisyui": "^4.10.2",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.1",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.6",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "vite": "^5.2.0"
+  }
+}
+</file>
+
+<file path="backend/models/notification.model.js">
+
+</file>
+
+<file path="backend/routes/post.route.js">
+deleteComment, // 👈 Added
+</file>
+
+<file path="frontend/src/pages/auth/login/LoginPage.jsx">
+const LoginPage = () =>
+⋮----
+mutationFn: async ({ username, password }) =>
+onSuccess: () =>
+⋮----
+const handleSubmit = (e) =>
+⋮----
+const handleInputChange = (e) =>
+⋮----
+{/* Ambient Glowing Background Orbs */}
+⋮----
+{/* Floating Theme & Language controls on auth page */}
+⋮----
+{/* Left Hero Pane (Desktop) */}
+⋮----
+{/* Right Form Pane */}
+⋮----
+{/* Mobile Brand Header */}
+⋮----
+{/* Form */}
+⋮----
+{/* Username */}
+⋮----
+{/* Password */}
+⋮----
+{/* Submit Button */}
+⋮----
+{/* Error Banner */}
+⋮----
+{/* 📱 Download Android APK Button */}
+⋮----
+{/* Sign Up Redirect */}
+</file>
+
+<file path="frontend/src/pages/notification/NotificationPage.jsx">
+const NotificationPage = () =>
+⋮----
+// 1. Fetch notifications
+⋮----
+queryFn: async () =>
+⋮----
+// 2. 🧹 Instantly reset the unread counter badge to 0 when opening this page
+⋮----
+// 3. Clear all mutation
+⋮----
+mutationFn: async () =>
+onSuccess: () =>
+onError: (err) =>
+⋮----
+{/* Header */}
+⋮----
+{/* Dropdown Menu */}
+⋮----
+{/* Loading State */}
+⋮----
+{/* Error State */}
+⋮----
+{/* Empty State */}
+⋮----
+{/* Notifications List */}
+⋮----
+// Compute deep-link destination
+⋮----
+{/* 🔵 Unread Indicator Dot */}
+⋮----
+{/* Notification Type Icon Badge */}
+⋮----
+{/* Sender Avatar */}
+⋮----
+{/* Notification Content */}
+</file>
+
+<file path="frontend/src/pages/post/PostDetailPage.jsx">
+const PostDetailPage = () =>
+⋮----
+const [replyingTo, setReplyingTo] = useState(null); // { commentId, username, text }
+⋮----
+// 1. Current auth user
+⋮----
+// 2. Fetch post by ID
+⋮----
+queryFn: async () =>
+⋮----
+// Helper to update post in queries
+⋮----
+// 3. Socket.io listeners for real-time post & comment sync
+⋮----
+const handleNewComment = ({ postId: incomingPostId, comment: incomingComment }) =>
+⋮----
+const handleCommentDeleted = ({ postId: incomingPostId, commentId: deletedCommentId }) =>
+⋮----
+const handleLikesUpdated = ({ postId: incomingPostId, likes: newLikes }) =>
+⋮----
+const handleCommentLikesUpdated = ({ postId: incomingPostId, commentId, likes: newLikes }) =>
+⋮----
+// 4. Auto-scroll and highlight comment when targetCommentId is in URL query params
+⋮----
+// 5. Actions / Mutations
+⋮----
+mutationFn: async () =>
+onSuccess: () =>
+onError: (err) =>
+⋮----
+onMutate: async () =>
+onSuccess: (updatedLikes) =>
+⋮----
+onSuccess: (data) =>
+⋮----
+onSuccess: (updatedPost) =>
+⋮----
+mutationFn: async (commentId) =>
+onMutate: async (commentId) =>
+⋮----
+onSuccess: ({ commentId }) =>
+⋮----
+const handlePostComment = (e) =>
+⋮----
+const handleScrollToOriginal = (origCommentId) =>
+⋮----
+{/* Top Bar Header with Back Navigation */}
+⋮----
+{/* Main Full-Width Post Article */}
+⋮----
+{/* Post Author Info Row */}
+⋮----
+{/* Post Main Text */}
+⋮----
+{/* Post Media Image */}
+⋮----
+{/* Post Timestamp */}
+⋮----
+{/* Metrics / Counts Bar */}
+⋮----
+{/* Interactive Actions Bar */}
+⋮----
+{/* Full Scrollable List of Comments */}
+⋮----
+// Inverted:
+// In English (LTR): My comments on the RIGHT, others on the LEFT.
+// In Arabic (RTL): My comments on the LEFT, others on the RIGHT.
+⋮----
+{/* Telegram-style Quoted Reply Preview */}
+⋮----
+{/* Comment Content */}
+⋮----
+{/* Reply & Like Buttons */}
+⋮----
+{/* Inline Comment Creation Box (at the end after comments) */}
+⋮----
+{/* Reply preview pill if replying */}
+</file>
+
+<file path="frontend/src/main.jsx">
+import { SocketContextProvider } from "./context/SocketContext.jsx"; // 👈 Sockets Provider
+⋮----
+<SocketContextProvider> {/* 👈 Wrapped here */}
+</file>
+
+<file path="frontend/index.html">
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="fallaDark" class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<!-- 🦅 New Naba Logo Favicon & PWA Manifest -->
+		<link rel="icon" type="image/png" href="/logo.png" />
+		<link rel="apple-touch-icon" href="/logo.png" />
+		<link rel="manifest" href="/manifest.json" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<!-- 🏜️ Warm Desert Brand Color & Standalone PWA Meta -->
+		<meta name="theme-color" content="#0b0f19" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="Naba" />
+		<title>Naba — نبأ</title>
+		
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+	</head>
+	<!-- 🎨 Selection color changed from indigo to warm desert amber -->
+	<body class="bg-base-100 text-base-content font-sans selection:bg-amber-500 selection:text-white antialiased transition-colors duration-200">
+		<div id="root"></div>
+		<script type="module" src="/src/main.jsx"></script>
+	</body>
+</html>
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="fallaDark" class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title>Naba — نبأ</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+	</head>
+	<body class="bg-base-100 text-base-content font-sans selection:bg-indigo-500 selection:text-white antialiased transition-colors duration-200">
+		<div id="root"></div>
+		<script type="module" src="/src/main.jsx"></script>
+	</body>
+</html> -->
+</file>
+
+<file path="frontend/src/components/common/Post.jsx">
+const Post = ({ post }) =>
+⋮----
+// 1. All Hooks MUST be at the top level
+⋮----
+const [replyingTo, setReplyingTo] = useState(null); // { commentId, username, text }
+⋮----
+// Helper to update all post queries in cache
+⋮----
+// 2. Real-Time Listeners for Comments and Likes
+⋮----
+const handleNewComment = ({ postId: incomingPostId, comment: incomingComment }) =>
+⋮----
+const handleCommentDeleted = ({ postId: incomingPostId, commentId: deletedCommentId }) =>
+⋮----
+const handleLikesUpdated = ({ postId: incomingPostId, likes: newLikes }) =>
+⋮----
+const handleCommentLikesUpdated = ({ postId: incomingPostId, commentId, likes: newLikes }) =>
+⋮----
+// 3. Mutations
+⋮----
+mutationFn: async () =>
+onSuccess: () =>
+onError: (err) =>
+⋮----
+onMutate: async () =>
+onSuccess: (updatedLikes) =>
+onError: (error) =>
+⋮----
+onSuccess: (data) =>
+⋮----
+onSuccess: (updatedPost) =>
+⋮----
+mutationFn: async (commentId) =>
+onMutate: async (commentId) =>
+⋮----
+onSuccess: ({ commentId }) =>
+⋮----
+const handlePostComment = (e) =>
+⋮----
+const handleShare = (e) =>
+⋮----
+// 🛡️ Safety Guard AFTER all hooks have run:
+⋮----
+{/* DaisyUI Comments Modal */}
+⋮----
+{/* Comments Thread */}
+⋮----
+// Inverted:
+// In English (LTR): My comments on the RIGHT, others on the LEFT.
+// In Arabic (RTL): My comments on the LEFT, others on the RIGHT.
+⋮----
+const handleScrollToOriginal = (originalCommentId) =>
+⋮----
+{/* Telegram-style Quoted Reply Preview */}
+⋮----
+{/* Comment Actions: Delete */}
+⋮----
+{/* Comment Text */}
+⋮----
+{/* Bottom interaction row: Reply button & Comment Likes */}
+⋮----
+{/* Reply Preview Bar */}
+⋮----
+{/* Comment Form */}
+</file>
+
+<file path="frontend/src/components/common/Sidebar.jsx">
+import { useSocket } from "../../context/SocketContext"; // 👈 Socket hook
+⋮----
+const Sidebar = () =>
+⋮----
+// 1. Fetch unread notifications count
+⋮----
+queryFn: async () =>
+⋮----
+// 1b. Fetch unread messages count
+⋮----
+// 2. 🔔 Real-time notification & message socket listeners
+⋮----
+const handleNewNotification = () =>
+⋮----
+const handleNewMessage = () =>
+⋮----
+mutationFn: async () =>
+onSuccess: () =>
+onError: () =>
+⋮----
+{/* Top section: Logo & Nav */}
+⋮----
+{/* Brand Logo Header */}
+⋮----
+{/* Navigation Links */}
+⋮----
+// 🧹 Instantly reset the unread counter badge when clicking notifications
+⋮----
+{/* 🔔 Red Notification Badge */}
+⋮----
+{/* 💬 Unread Messages Badge */}
+⋮----
+{/* Bottom section: Theme / Language Switcher + User Profile Card */}
+⋮----
+{/* Theme and Language Controls */}
+⋮----
+{/* Mobile only icon controls */}
+⋮----
+{/* User Card: Stacks vertically on icon sidebar (w-16) and horizontally on desktop (md:w-60) */}
+⋮----
+{/* Logout button */}
+</file>
+
+<file path="frontend/src/locales/translations.js">
+// Brand
+⋮----
+// Navigation
+⋮----
+// Messages
+⋮----
+// Home Feed
+⋮----
+// Create Post
+⋮----
+// Post Card
+⋮----
+// Bookmarks Page
+⋮----
+// Empty States
+⋮----
+// Right Panel / Suggested Users
+⋮----
+// Activity & Notifications
+⋮----
+// Profile
+⋮----
+// Edit Profile Modal
+⋮----
+// Auth: Login & Signup
+⋮----
+// Global Footer
+⋮----
+// Brand
+⋮----
+// Navigation
+⋮----
+// Messages
+⋮----
+// Home Feed
+⋮----
+// Create Post
+⋮----
+// Post Card
+⋮----
+// Bookmarks Page
+⋮----
+// Empty States
+⋮----
+// Right Panel / Suggested Users
+⋮----
+// Activity & Notifications
+⋮----
+// Profile
+⋮----
+// Edit Profile Modal
+⋮----
+// Auth: Login & Signup
+⋮----
+// Global Footer
+</file>
+
+<file path="backend/controllers/user.controller.js">
+import { io, getReceiverSocketId } from "../socket/socket.js"; // 👈 Sockets
+⋮----
+export const getUserProfile = async (req, res) =>
+⋮----
+export const followUnfollowUser = async (req, res) =>
+⋮----
+// 🔔 Create Notification
+⋮----
+// 🚀 Real-time socket notification to receiver
+⋮----
+export const getSuggestedUsers = async (req, res) =>
+⋮----
+export const updateUser = async (req, res) =>
+</file>
+
+<file path="frontend/src/pages/auth/signup/SignUpPage.jsx">
+const SignUpPage = () =>
+⋮----
+// Signup Mutation -> Auto-login on success
+⋮----
+mutationFn: async ({ email, username, fullName, password }) =>
+onSuccess: () =>
+⋮----
+// 🚀 Logs the user straight in:
+⋮----
+const handleSubmit = (e) =>
+⋮----
+const handleInputChange = (e) =>
+⋮----
+{/* Ambient Glowing Background Orbs */}
+⋮----
+{/* Floating Theme & Language controls */}
+⋮----
+{/* Left Hero Pane (Desktop) */}
+⋮----
+{/* Right Form Pane */}
+⋮----
+{/* 📱 Download Android APK Button */}
+⋮----
+{/* Login Redirect */}
+</file>
+
+<file path="backend/controllers/post.controller.js">
+// Helper for standard post population
+const populatePostQuery = (query) =>
+⋮----
+export const createPost = async (req, res) =>
+⋮----
+export const deletePost = async (req, res) =>
+⋮----
+export const commentOnPost = async (req, res) =>
+⋮----
+// 🚀 Real-time comment broadcast
+⋮----
+// 🔔 Reply & Comment Notifications
+⋮----
+// 🔔 Create and send comment notification to post owner (if not the author and not already notified via reply)
+⋮----
+export const deleteComment = async (req, res) =>
+⋮----
+// 🚀 Real-time comment deletion broadcast
+⋮----
+export const likeComment = async (req, res) =>
+⋮----
+// 🔔 If liking someone else's comment, create and emit notification
+⋮----
+// 🚀 Real-time comment likes broadcast
+⋮----
+export const likeUnlikePost = async (req, res) =>
+⋮----
+// 🔔 Notification to post owner
+⋮----
+// 🚀 Real-time like broadcast
+⋮----
+// 🔖 BOOKMARK POST CONTROLLER
+export const bookmarkPost = async (req, res) =>
+⋮----
+export const getBookmarkedPosts = async (req, res) =>
+⋮----
+export const sharePost = async (req, res) =>
+⋮----
+export const getAllPosts = async (req, res) =>
+⋮----
+export const getLikedPosts = async (req, res) =>
+⋮----
+export const getFollowingPosts = async (req, res) =>
+⋮----
+export const getUserPosts = async (req, res) =>
+⋮----
+export const getPostById = async (req, res) =>
+</file>
+
+<file path="frontend/src/App.jsx">
+import { useSocket } from "./context/SocketContext"; // 👈 Sockets
+⋮----
+function App()
+⋮----
+// 1. Fetch current logged-in user
+⋮----
+queryFn: async () =>
+⋮----
+// 2. 🔔 Fetch unread notifications count for mobile view
+⋮----
+// 2b. 💬 Fetch unread messages count for mobile view
+⋮----
+// 3. 🔔 Real-time notification & message socket listeners for mobile
+⋮----
+const handleNewNotification = () =>
+⋮----
+const handleNewMessage = () =>
+⋮----
+// 4. 🚪 Logout Mutation
+⋮----
+mutationFn: async () =>
+onSuccess: () =>
+onError: () =>
+⋮----
+{/* 📱 Mobile Top Header */}
+⋮----
+{/* Main Layout Container */}
+⋮----
+{/* 🖥️ Desktop Sidebar (Hidden on mobile/tablet) */}
+⋮----
+{/* Main Content Area */}
+⋮----
+{/* Desktop Right Panel */}
+⋮----
+{/* Global Footer */}
+⋮----
+{/* 📱 Mobile Lower Bar Navigation */}
+⋮----
+{/* 🔔 Mobile Badge */}
+⋮----
+{/* Toast Notifications */}
+</file>
+
+<file path="package.json">
+{
+  "name": "falla-social-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "backend/server.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development nodemon backend/server.js",
+    "start": "cross-env NODE_ENV=production node backend/server.js",
+    "build": "npm install --prefix frontend && npm run build --prefix frontend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@uploadthing/shared": "^7.1.10",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.2",
+    "nodemailer": "^10.0.13",
+    "resend": "^6.32.0",
+    "socket.io": "^4.8.4",
+    "uploadthing": "^7.7.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "allowScripts": {
+    "msgpackr-extract@3.0.4": true
+  }
+}
+</file>
+
+<file path="backend/controllers/auth.controller.js">
+const getResendClient = () =>
+⋮----
+// const sendVerificationEmail = async (email, code) => {
+//     try {
+//         const resend = getResendClient(); // Initializes here when the function runs (after dotenv has loaded)
+⋮----
+//         const { data, error } = await resend.emails.send({
+//             from: "Falla Social <onboarding@resend.dev>",
+//             to: [email],
+//             subject: "Falla App - Email Verification Code",
+//             html: `
+//                 <div style="font-family: Arial, sans-serif; padding: 20px;">
+//                     <h2>Welcome to Falla!</h2>
+//                     <p>Your email verification code is:</p>
+//                     <h1 style="color: #6366f1; letter-spacing: 2px;">${code}</h1>
+//                     <p>This code will expire in 10 minutes.</p>
+//                 </div>
+//             `,
+//         });
+⋮----
+//         if (error) {
+//             console.error("Resend error:", error);
+//             throw new Error(error.message);
+//         }
+⋮----
+//         console.log("Verification email sent successfully:", data);
+//     } catch (error) {
+//         console.log("Error in sendVerificationEmail:", error.message);
+//         throw error;
+//     }
+// };
+⋮----
+export const signup = async (req,res)=>
+⋮----
+// Generate 6 digit OTP
+⋮----
+// await sendVerificationEmail(email, verificationCode);
+⋮----
+// res.status(201).json({
+//     message: "Verification code sent to your email",
+//     email: newUser.email, // Pass the email so frontend can track it
+// });
+⋮----
+export const verifyEmail = async (req, res) =>
+⋮----
+// if (user.isVerified) {
+//     return res.status(400).json({ error: "Email is already verified" });
+// }
+⋮----
+// if (!user.verificationCode || user.verificationCode !== code) {
+//     return res.status(400).json({ error: "Invalid verification code" });
+// }
+⋮----
+// if (user.verificationCodeExpires < Date.now()) {
+//     return res.status(400).json({ error: "Verification code has expired" });
+// }
+⋮----
+// user.verificationCode = undefined;
+// user.verificationCodeExpires = undefined;
+⋮----
+// Now generate the token cookie so they are logged in!
+⋮----
+// res.status(200).json({
+//     _id: user._id,
+//     fullName: user.fullName,
+//     username: user.username,
+//     email: user.email,
+//     followers: user.followers,
+//     following: user.following,
+//     profileImg: user.profileImg,
+//     coverImg: user.coverImg,
+//});
+⋮----
+///////////////
+export const login = async (req, res) =>
+⋮----
+// Find user by matching EITHER username OR email
+⋮----
+// Check if user has verified their email (from our previous step)
+// if (!user.isVerified) {
+//     return res.status(400).json({ error: "Please verify your email before logging in." });
+// }
+⋮----
+//////////////
+export const logout = async (req,res)=>
+⋮----
+export const getMe = async (req, res) =>
+</file>
+
+<file path="backend/server.js">
+// 🔌 Import app and server from socket.js
+⋮----
+// 📱 Direct APK Download Route
+⋮----
+// 🔌 Start HTTP + WebSocket Server
+</file>
+
+</files>

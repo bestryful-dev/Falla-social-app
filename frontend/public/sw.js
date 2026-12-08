@@ -1,4 +1,4 @@
-const CACHE_NAME = "naba-pwa-v1";
+const CACHE_NAME = "naba-pwa-v2";
 const STATIC_ASSETS = ["/", "/manifest.json", "/logo.png"];
 
 self.addEventListener("install", (event) => {
